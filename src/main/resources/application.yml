@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+
+logging:
+  level:
+    com.example.demo: INFO
+
+# Interceptor configuration
+# Replace targetMapperId with the MyBatis id you want to intercept.
+# extraCondition will be appended to the SQL statement.
+demo:
+  sql-interceptor:
+    target-mapper-id: com.example.demo.mapper.UserMapper.selectByName
+    extra-condition: tenant_id = 1
